@@ -10,7 +10,7 @@ export const rciFinancial: CaseStudy = {
     role: 'Credit Risk 인턴 · 월간 신용위험 관리',
     title: '월간 고객 신용위험 지표 산출·분석과 리스크 관리',
     summary: 'EAD · PD · LGD 등 월간 신용위험 지표 산출과 원인 분석·대응, 규정 현지화와 내부통제 프로젝트 참여',
-    outcome: 'Local Procedure 7건 기한 내 제정',
+    outcome: 'SQL을 통한 데이터 추출 및 Excel을 활용한 포트폴리오 관리',
   },
   eyebrow: 'Credit Risk · 자동차금융 · 인턴십',
   title: '월간 고객 신용위험 지표 산출·분석과 리스크 관리',
@@ -142,7 +142,7 @@ export const rciFinancial: CaseStudy = {
         {
           kind: 'list',
           items: [
-            '월간 신용위험 지표 산출과 변동 원인 분석 · 대응 업무 수행',
+            'SQL을 통한 데이터 추출 및 Excel을 활용한 포트폴리오 관리',
             '핵심 Local Procedure <b>7건 전부 기한 내 제정</b>',
             '규제 조건을 문서가 아닌 <b>실제 대출 데이터로 검증</b>하는 내부통제 수행',
             '복잡한 금융규제를 실무 절차와 체크리스트로 전환',

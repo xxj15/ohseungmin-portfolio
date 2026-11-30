@@ -24,7 +24,7 @@ test('이력서를 데이터에 넣으면 내비·소개에 링크가 나타난�
     for (const f of ['src', 'public', 'astro.config.mjs', 'tsconfig.json', 'package.json']) cpSync(join(ROOT, f), join(dir, f), { recursive: true });
     symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), 'junction');
 
-    edit(dir, 'src/data/site.ts', "contact: { email: 'dhtmdals4@naver.com',", "contact: { resumePdf: '/resume.pdf', email: 'dhtmdals4@naver.com',");
+    edit(dir, 'src/data/site.ts', "contact: { email: 'seungmin.oh.0108@gmail.com',", "contact: { resumePdf: '/resume.pdf', email: 'seungmin.oh.0108@gmail.com',");
 
     execFileSync(process.execPath, [join(ROOT, 'node_modules/astro/bin/astro.mjs'), 'build'], { cwd: dir, stdio: 'ignore' });
     const html = (p: string) => readFileSync(join(dir, 'dist', p), 'utf8');

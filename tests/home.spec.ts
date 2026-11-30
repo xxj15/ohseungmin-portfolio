@@ -27,7 +27,7 @@ test('이력서는 없어서 숨김, 리포트 PDF 4개는 링크', async ({ pag
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('pdf');
   }
-  await expect(page.locator('#about a[href="mailto:dhtmdals4@naver.com"]')).toHaveCount(1);
+  await expect(page.locator('#about a[href="mailto:seungmin.oh.0108@gmail.com"]')).toHaveText('seungmin.oh.0108@gmail.com');
   await expect(page.locator('#research blockquote')).toHaveText(['We GaN do it', 'Cellf-made Orange', '애국합시다', '걱정은 Kevin Warsh가 Wash~']);
 });
 

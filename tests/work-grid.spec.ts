@@ -43,7 +43,7 @@ test('SG Fenero 카드: 장표 미리보기와 기여, Result 없음', async ({ 
 test('RCI 카드: 월간 위험 지표와 참여 프로젝트', async ({ page }) => {
   await page.goto('/');
   const f = page.locator('[data-featured="rci-financial"]');
-  await expect(f).toContainText('Local Procedure 7건 기한 내 제정');
+  await expect(f.locator('.res dd')).toHaveText('SQL을 통한 데이터 추출 및 Excel을 활용한 포트폴리오 관리');
   await expect(f.locator('.metrics li')).toHaveText(['EAD', 'PD', 'LGD']);
   await expect(f.locator('.steps li')).toHaveText(['1지표 산출', '2원인 분석', '3대응']);
 });

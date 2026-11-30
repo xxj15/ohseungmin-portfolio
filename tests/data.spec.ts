@@ -42,6 +42,6 @@ test('이전/다음 헬퍼', () => {
 });
 
 test('site 현재 상태: 이메일·LinkedIn·리포트 PDF 4개 있음, 이력서 없음', () => {
-  expect(site.contact).toEqual({ email: 'dhtmdals4@naver.com', linkedin: 'https://www.linkedin.com/in/seungmin-oh-8ab8a3351/' });
+  expect(site.contact).toEqual({ email: 'seungmin.oh.0108@gmail.com', linkedin: 'https://www.linkedin.com/in/seungmin-oh-8ab8a3351/' });
   expect(site.research.map((r) => r.pdf)).toEqual(['/reports/rfhic.pdf', '/reports/hanwha-solutions.pdf', '/reports/krw.pdf', '/reports/us-macro.pdf']);
 });

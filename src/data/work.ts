@@ -55,7 +55,7 @@ export const featuredRci = {
   org: 'RCI Financial',
   title: '월간 고객 신용위험 지표 산출·분석과 리스크 관리',
   contribution: 'EAD · PD · LGD 등 월간 신용위험 지표 산출, 변동 원인 분석과 대응',
-  result: 'Local Procedure 7건 기한 내 제정',
+  result: 'SQL을 통한 데이터 추출 및 Excel을 활용한 포트폴리오 관리',
   steps: ['지표 산출', '원인 분석', '대응'],
   metrics: ['EAD', 'PD', 'LGD'],
 };

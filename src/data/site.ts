@@ -82,5 +82,5 @@ export const site = {
       ],
     },
   ] as AboutGroup[],
-  contact: { email: 'dhtmdals4@naver.com', linkedin: 'https://www.linkedin.com/in/seungmin-oh-8ab8a3351/' } as Contact,
+  contact: { email: 'seungmin.oh.0108@gmail.com', linkedin: 'https://www.linkedin.com/in/seungmin-oh-8ab8a3351/' } as Contact,
 };
