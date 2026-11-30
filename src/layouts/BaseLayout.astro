@@ -17,11 +17,7 @@ const showResume = !!resumeHref;
 /** 링크 공유 미리보기(카카오톡 · 슬랙 등) 대표 이미지. 없으면 카카오가 페이지 첫 이미지(리포트 표지)를 고른다. */
 const ogImage = new URL(withBase('/og.png'), Astro.site).href;
 
-/** 글꼴은 렌더링을 막지 않게 불러온다. CDN이 막혀도 폴백 글꼴로 바로 보인다.
- *  영문·숫자는 Inter, 한글은 Pretendard(--font-sans 순서). */
-const PRETENDARD_CSS =
-  'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
-const INTER_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap';
+/** 영문·숫자는 Inter, 한글은 Pretendard 1.3.9. 글꼴과 라이선스를 사이트에 함께 제공한다. */
 ---
 
 <!doctype html>
@@ -42,12 +38,10 @@ const INTER_CSS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400..800&
     <meta property="og:image:alt" content="오승민 · Strategy & Financial Research" />
     <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href={INTER_CSS} media="print" onload="this.media='all'" />
-    <link rel="stylesheet" href={PRETENDARD_CSS} media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href={INTER_CSS} /><link rel="stylesheet" href={PRETENDARD_CSS} /></noscript>
+    <link rel="preload" href={withBase('/fonts/inter/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={withBase('/fonts/pretendard/woff2-dynamic-subset/PretendardVariable.subset.91.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href={withBase('/fonts/inter/inter.css')} />
+    <link rel="stylesheet" href={withBase('/fonts/pretendard/pretendard.css')} />
   </head>
   <body>
     <Nav showResume={showResume} resumeHref={resumeHref} />

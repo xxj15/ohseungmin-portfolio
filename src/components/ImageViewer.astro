@@ -1,0 +1,74 @@
+---
+import { withBase } from '../lib/paths';
+
+interface Props { src: string; alt: string }
+const { src, alt } = Astro.props;
+---
+
+<div class="viewer" data-image-viewer>
+  <button class="preview" type="button" data-image-open aria-haspopup="dialog" aria-label={`${alt} 확대 보기`}>
+    <img src={withBase(src)} alt={alt} loading="lazy" decoding="async" width="2400" height="1800" />
+    <span class="hint">장표 확대 보기</span>
+  </button>
+  <dialog aria-label={`${alt} 확대 보기`}>
+    <div class="toolbar">
+      <p>{alt}</p>
+      <div class="actions">
+        <button type="button" data-image-zoom aria-pressed="true">전체 보기</button>
+        <button type="button" data-image-close autofocus>닫기</button>
+      </div>
+    </div>
+    <p class="pan-hint">좌우·위아래로 움직여 장표를 확인할 수 있습니다.</p>
+    <div class="canvas" data-zoomed="true" tabindex="0" aria-label="확대한 장표. 좌우로 스크롤하여 전체 내용을 확인할 수 있습니다.">
+      <img src={withBase(src)} alt={alt} loading="lazy" decoding="async" width="2400" height="1800" />
+    </div>
+    <a class="original" href={withBase(src)} target="_blank" rel="noopener">원본 이미지 열기</a>
+  </dialog>
+</div>
+
+<script>
+  for (const viewer of document.querySelectorAll<HTMLElement>('[data-image-viewer]')) {
+    const dialog = viewer.querySelector('dialog');
+    const open = viewer.querySelector<HTMLButtonElement>('[data-image-open]');
+    const close = viewer.querySelector<HTMLButtonElement>('[data-image-close]');
+    const zoom = viewer.querySelector<HTMLButtonElement>('[data-image-zoom]');
+    const canvas = viewer.querySelector<HTMLElement>('.canvas');
+    if (!dialog || !open || !close || !zoom || !canvas) continue;
+    open.addEventListener('click', () => dialog.showModal());
+    close.addEventListener('click', () => dialog.close());
+    zoom.addEventListener('click', () => {
+      const zoomed = canvas.dataset.zoomed !== 'true';
+      canvas.dataset.zoomed = String(zoomed);
+      zoom.setAttribute('aria-pressed', String(zoomed));
+      zoom.textContent = zoomed ? '전체 보기' : '글자 확대';
+      canvas.scrollTo(0, 0);
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .viewer { min-width: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .preview { position: relative; z-index: 1; display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #fff; text-align: left; }
+  .preview img { width: 100%; height: auto; }
+  .hint { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--accent); font-size: 14px; font-weight: 600; }
+  .preview:hover { border-color: var(--accent); }
+  dialog { position: fixed; inset: 0; width: min(1280px, calc(100vw - 32px)); height: min(980px, calc(100dvh - 32px)); max-width: none; max-height: none; margin: auto; padding: 20px; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; color: var(--ink); overscroll-behavior: contain; }
+  dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  dialog::backdrop { background: rgb(15 29 58 / 70%); }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-bottom: 8px; }
+  .toolbar p { flex: 1 1 240px; font-size: 16px; font-weight: 600; }
+  .actions { display: flex; flex: none; gap: 8px; }
+  .toolbar button { flex: none; min-width: 64px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: #fff; }
+  .pan-hint { margin-bottom: 12px; font-size: 13px; color: var(--ink-3); }
+  .canvas { min-height: 0; overflow: auto; border: 1px solid var(--line); overscroll-behavior: contain; }
+  .canvas img { width: 100%; max-width: none; height: auto; margin: auto; }
+  .canvas[data-zoomed='true'] img { width: max(100%, 1100px); }
+  .original { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; color: var(--accent); font-size: 14px; font-weight: 600; }
+  @media (max-width: 900px) { dialog { padding: 12px; } .toolbar p { font-size: 14px; } }
+</style>

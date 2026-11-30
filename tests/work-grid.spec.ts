@@ -13,11 +13,11 @@ const box = (page: Page, sel: string) =>
     }),
   );
 
-test('7개 케이스 모두 링크, 순서는 Featured 3 → Additional 4', async ({ page }) => {
+test('8개 케이스 모두 링크, 순서는 Featured 3 → Additional 5', async ({ page }) => {
   await page.goto('/');
   expect(await caseLinks(page)).toEqual(SLUGS.map((s) => `/work/${s}/`));
   await expect(page.locator('#work [data-featured]')).toHaveCount(3);
-  await expect(page.locator('#work [data-additional] li')).toHaveCount(4);
+  await expect(page.locator('#work [data-additional] li')).toHaveCount(5);
 });
 
 test('대표 프로젝트: 한화솔루션 투자의견 수치와 리포트 실제 영업이익', async ({ page }) => {
@@ -32,22 +32,23 @@ test('대표 프로젝트: 한화솔루션 투자의견 수치와 리포트 실�
   await expect(f.locator('a[href="/reports/hanwha-solutions.pdf"]')).toHaveCount(1);
 });
 
-test('SG Fenero 카드: 비공개 표시, 고객사 정보 없이 산업 구조만', async ({ page }) => {
+test('SG Fenero 카드: 장표 미리보기와 기여, Result 없음', async ({ page }) => {
   await page.goto('/');
   const f = page.locator('[data-featured="confidential-im"]');
-  await expect(f).toContainText('Confidential');
-  await expect(f).toContainText('Investment Highlights 1 · 4 · 5');
-  await expect(f.locator('.segs li')).toHaveCount(4);
+  await expect(f).toContainText('Information Memorandum (Classys)');
+  await expect(f.locator('[data-image-open]')).toHaveCount(1);
+  await expect(f.locator('.res')).toHaveCount(0);
 });
 
-test('RCI 카드: 절차서 7건 기한 내 제정', async ({ page }) => {
+test('RCI 카드: 월간 위험 지표와 참여 프로젝트', async ({ page }) => {
   await page.goto('/');
   const f = page.locator('[data-featured="rci-financial"]');
   await expect(f).toContainText('Local Procedure 7건 기한 내 제정');
-  await expect(f.locator('.cells li')).toHaveCount(7);
+  await expect(f.locator('.metrics li')).toHaveText(['EAD', 'PD', 'LGD']);
+  await expect(f.locator('.steps li')).toHaveText(['1지표 산출', '2원인 분석', '3대응']);
 });
 
-test('데스크톱: 대표 1장 전폭, 다음 줄 2열, 추가 4개 2×2', async ({ page }) => {
+test('데스크톱: 대표 1장 전폭, 다음 줄 2열, 추가 5개 2열', async ({ page }) => {
   await page.goto('/');
   const [h, im, rci] = await box(page, '#work [data-featured]');
   expect(im.top).toBe(rci.top);

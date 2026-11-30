@@ -2,8 +2,8 @@ import { expect, test } from '@playwright/test';
 
 test('히어로', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('산업 구조를 분석하고 기업가치로 결론 내는 전략 분석가');
-  await expect(page.locator('h1 b')).toHaveText(['산업 구조', '기업가치']);
+  await expect(page.locator('h1')).toHaveText('산업 구조를 분석하고 가치평가로 결론 내는 전략 분석가');
+  await expect(page.locator('h1 b')).toHaveText(['산업 구조', '가치평가']);
   await expect(page.locator('.hero .eyebrow')).toHaveText(/Strategy & Financial Research/i);
   await expect(page.locator('.hero a', { hasText: 'Selected Work' })).toHaveAttribute('href', '/#work');
   await expect(page.locator('.hero a', { hasText: 'Research Reports' })).toHaveAttribute('href', '/#research');
@@ -17,18 +17,18 @@ test('섹션 순서와 제목', async ({ page }) => {
   await expect(page.locator('main h2')).toHaveText(['주요 프로젝트', '분석 방식', '리서치 리포트', '소개']);
 });
 
-test('이력서는 없어서 숨김, 리포트 PDF 3개는 링크', async ({ page }) => {
+test('이력서는 없어서 숨김, 리포트 PDF 4개는 링크', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByText('이력서 PDF')).toHaveCount(0);
   const pdfs = page.locator('#research a', { hasText: 'PDF' });
-  await expect(pdfs).toHaveCount(3);
+  await expect(pdfs).toHaveCount(4);
   for (const a of await pdfs.all()) {
     const res = await page.request.get(new URL((await a.getAttribute('href'))!, page.url()).href);
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('pdf');
   }
   await expect(page.locator('#about a[href="mailto:dhtmdals4@naver.com"]')).toHaveCount(1);
-  await expect(page.locator('#research blockquote')).toHaveText(['Cellf-made Orange', '애국합시다', '걱정은 Kevin Warsh가 Wash~']);
+  await expect(page.locator('#research blockquote')).toHaveText(['We GaN do it', 'Cellf-made Orange', '애국합시다', '걱정은 Kevin Warsh가 Wash~']);
 });
 
 test('소개 학력', async ({ page }) => {
@@ -53,6 +53,8 @@ test('케이스 상세: 리포트가 있는 케이스만 PDF 링크', async ({ p
   await page.goto('/work/swic-macro/');
   await expect(page.locator('a[href$="/reports/us-macro.pdf"]')).toHaveCount(1);
   await expect(page.locator('a[href$="/reports/krw.pdf"]')).toHaveCount(1);
+  await page.goto('/work/rfhic/');
+  await expect(page.locator('a[href$="/reports/rfhic.pdf"]')).toHaveCount(2);
   for (const slug of ['hd-hyundai-heavy', 'confidential-im', 'bok-competition', 'rci-financial', 'moon-sun-power']) {
     await page.goto(`/work/${slug}/`);
     await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);

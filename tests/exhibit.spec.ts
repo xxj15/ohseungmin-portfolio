@@ -13,9 +13,14 @@ test('HD 선 그래프 값 라벨과 Comps 표', async ({ page }) => {
   await expect(page.locator('[data-exhibit] td.up')).toHaveText(['+29.8%']);
 });
 
-test('IM 분류 흐름도는 화살표 없음, 한국은행은 두 경로', async ({ page }) => {
+test('IM 장표 로드, 한국은행은 두 경로', async ({ page }) => {
   await page.goto('/work/confidential-im/');
-  await expect(page.locator('[data-flow][data-arrows="false"]')).toHaveCount(1);
+  const images = page.locator('[data-image-open] img');
+  await expect(images).toHaveCount(2);
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
   await page.goto('/work/bok-competition/');
   await expect(page.locator('[data-path-tag]')).toHaveText(['상방 압력', '하방 압력']);
 });

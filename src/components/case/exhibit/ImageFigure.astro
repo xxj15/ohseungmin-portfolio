@@ -1,14 +1,18 @@
 ---
 import type { Figure } from '../../../data/types';
 import { withBase } from '../../../lib/paths';
+import ImageViewer from '../../ImageViewer.astro';
 interface Props { figure: Extract<Figure, { type: 'image' }> }
 const { figure } = Astro.props;
 ---
 
-<div class="shot"><img src={withBase(figure.src)} alt={figure.alt} loading="lazy" decoding="async" /></div>
+<div class:list={['shot', { 'shot--zoom': figure.zoom }]}>
+  {figure.zoom ? <ImageViewer src={figure.src} alt={figure.alt} /> : <img src={withBase(figure.src)} alt={figure.alt} loading="lazy" decoding="async" />}
+</div>
 
 <style>
   .shot { margin-top: 20px; border: 1px solid var(--line); padding: 32px 40px 8px; background: #fff; }
+  .shot--zoom { border: 0; padding: 0; }
   img { width: 100%; height: auto; }
-  @media (max-width: 900px) { .shot { padding: 12px 8px 4px; } }
+  @media (max-width: 900px) { .shot:not(.shot--zoom) { padding: 12px 8px 4px; } }
 </style>

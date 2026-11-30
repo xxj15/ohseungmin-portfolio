@@ -2,7 +2,7 @@ import type { CaseStudy } from '../types';
 
 export const bokCompetition: CaseStudy = {
   slug: 'bok-competition',
-  no: '05',
+  no: '06',
   name: '한국은행 경시대회',
   card: {
     category: 'ECONOMIC RESEARCH · 거시경제',
@@ -23,7 +23,7 @@ export const bokCompetition: CaseStudy = {
   ],
   kpis: [
     { value: '3', unit: '개', label: '파급경로 (무역·환율 / 금융 / 심리)' },
-    { value: '2', unit: '개', label: '압력 구분 (상방 · 하방)' },
+    { value: '전이 경로 분석', label: '상방 · 하방 압력 구분' },
     { value: 'PPI > CPI', label: '가격 전가 지연 구조 확인' },
     { value: 'VIX → NSI', label: '심리지표 교체 제안 · 채택' },
   ],

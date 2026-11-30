@@ -1,7 +1,5 @@
-import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
 import { cases } from '../src/data/cases';
-import { PRIVATE_TERMS } from './private-terms';
 
 for (const c of cases) {
   test(`${c.no} ${c.slug} 기본 구조`, async ({ page }) => {
@@ -9,7 +7,7 @@ for (const c of cases) {
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toHaveText(c.title);
     await expect(page.locator('[data-fact]')).toHaveCount(4);
-    await expect(page.locator('[data-kpi]')).toHaveCount(4);
+    await expect(page.locator('[data-kpi]')).toHaveCount(c.kpis.length);
     await expect(page.locator('[data-block] h2')).toHaveText(c.blocks.map((b) => b.title));
     await expect(page.locator('a', { hasText: '← 주요 프로젝트' })).toHaveAttribute('href', '/#work');
   });
@@ -24,19 +22,19 @@ test('이전/다음 순환', async ({ page }) => {
   await expect(page.locator('[data-pager-next]')).toHaveAttribute('href', '/#work');
 });
 
-test('IM: 비공개 안내', async ({ page }) => {
+test('IM: DIO·CCC와 장표 두 장, 불필요한 결과 블록 없음', async ({ page }) => {
   await page.goto('/work/confidential-im/');
-  await expect(page.getByText('고객사 보호를 위해 회사명 · 장표 원본 · 세부 수치는 비공개', { exact: false })).toBeVisible();
+  await expect(page.locator('[data-kpi]')).toHaveCount(1);
+  await expect(page.locator('[data-kpi]')).toContainText('DIO · CCC');
+  await expect(page.locator('[data-image-open]')).toHaveCount(2);
+  await expect(page.locator('[data-block] h2')).toHaveText(['배경', '산업분석', 'Investment Highlights']);
 });
 
-test('빌드 산출물에 IM 회사명 없음', () => {
-  let out = '';
-  try {
-    out = execFileSync('grep', ['-rIl', ...PRIVATE_TERMS.flatMap((t) => ['-e', t]), 'dist'], { encoding: 'utf8' }).trim();
-  } catch {
-    out = ''; // grep: 일치 없음 → exit 1
-  }
-  expect(out).toBe('');
+test('RCI: 월간 업무가 참여 프로젝트보다 먼저 표시된다', async ({ page }) => {
+  await page.goto('/work/rci-financial/');
+  const headings = await page.locator('[data-block] h2').allTextContents();
+  expect(headings.indexOf('월간 신용위험 관리')).toBeLessThan(headings.indexOf('보고 업무와 참여 프로젝트'));
+  await expect(page.locator('[data-kpi]').first()).toContainText('월간');
 });
 
 test('HD: 입력 필요 표시 없음, 결과 문구', async ({ page }) => {

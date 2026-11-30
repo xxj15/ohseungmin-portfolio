@@ -17,9 +17,11 @@ npm test         # 빌드 후 Playwright 테스트 (설치된 Chrome 사용)
 문구와 수치는 전부 `src/data/`에 있습니다. 화면 코드는 고칠 필요가 없습니다.
 
 - 홈 공용(히어로 · credential line · 분석 방식 · 리서치 갤러리 · 소개 · 연락처): `src/data/site.ts`
-- 홈 Work 섹션(Featured 3 · Additional 4 요약, 한화솔루션 영업이익 막대): `src/data/work.ts`
-- 케이스 7개 상세: `src/data/cases/*.ts` (순서는 `src/data/cases/index.ts`, 홈 Work 순서와 같음)
-- 리포트 표지 썸네일: `public/reports/covers/*.jpg` (PDF 첫 페이지. macOS면 `sips -s format jpeg --resampleWidth 720 <pdf> --out <jpg>`)
+- 홈 Work 섹션(Featured 3 · Additional 5 요약, 한화솔루션 영업이익 막대): `src/data/work.ts`
+- 케이스 8개 상세: `src/data/cases/*.ts` (순서는 `src/data/cases/index.ts`, 홈 Work 순서와 같음)
+- 리포트 표지 썸네일: `public/reports/covers/*.jpg` (PDF 첫 페이지, 가로 1440px로 추출해 고해상도 화면 대응)
+
+영문·숫자 Inter와 한글 Pretendard 1.3.9는 `public/fonts/`에서 로컬 제공하며, 각 디렉터리에 배포 라이선스를 포함합니다. 글꼴 CDN 연결 없이 동일한 서체를 불러옵니다.
 
 문구 규칙: 섹션 제목은 명사, 케이스 제목은 명사형, 설명은 사실 서술. 말 거는 문장과 대시(—)는 쓰지 않습니다(`tests/data.spec.ts`가 검사).
 
@@ -33,7 +35,9 @@ npm test         # 빌드 후 Playwright 테스트 (설치된 Chrome 사용)
 
 `tests/data.spec.ts`의 "site 현재 상태" 테스트는 지금 데이터 상태를 그대로 적어 두므로, 자료를 넣으면 함께 고칩니다. 이력서를 넣으면 `tests/filled.spec.ts`는 지웁니다.
 
-비공개 자료(SG Fenero IM 장표, 공개 여부 미확인 장표)는 `public/`에 넣지 않습니다.
+IM 상세는 기존 `/work/confidential-im/` 주소를 유지합니다. 전달받은 장표 두 장만 `public/images/im-ebd.webp`, `im-cash-cycle.webp`에 넣고 출처·각주·원본 표기를 보존했습니다. IM 전체 PDF와 수정 메모는 포함하지 않습니다. 두 장표의 `Strictly Confidential` 표기에 따른 외부 공개 범위는 배포 전에 확인합니다.
+
+RFHIC는 2026.11.26 기준 SWIC W팀 공동 리포트입니다. 개인 역할은 통신 매출 추정 중심 참여로 표시하고, 차트의 E 표기·미계약 신규 매출 가정·팀 투자의견을 함께 유지합니다.
 
 ## 배포
 

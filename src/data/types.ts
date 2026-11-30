@@ -10,12 +10,13 @@ export interface CaseCard {
   role: string;
   title: string;
   summary: string;
-  outcome: string;
+  outcome?: string;
   outcomeSub?: string;
 }
 
 export type Figure =
   | { type: 'bars'; bars: { label: string; value: number; display: string; highlight?: boolean }[] }
+  | { type: 'stacked-bars'; unit: string; series: string[]; bars: { label: string; values: number[] }[] }
   | { type: 'line'; xLabels: string[]; series: { name: string; values: number[]; muted?: boolean }[]; unit: string }
   | { type: 'table'; head: string[]; rows: { cells: string[]; tone?: 'up' | 'down' | 'strike' | 'total' }[]; toneColumn?: number }
   | { type: 'flow'; steps: { key?: string; title: string; note?: string }[]; highlightLast?: boolean; arrows?: boolean }
@@ -25,7 +26,7 @@ export type Figure =
       rows: { label: string; value: string; width: number; offset?: number; tone: 'pos' | 'neg' | 'base'; total?: boolean }[];
       result?: { label: string; value: string };
     }
-  | { type: 'image'; src: string; alt: string };
+  | { type: 'image'; src: string; alt: string; zoom?: boolean };
 
 export interface Exhibit { no: number; title: string; source?: string; figure: Figure; caption?: Rich }
 
@@ -46,6 +47,7 @@ export interface Block { label: string; title: string; parts: Part[] }
 
 export type CaseSlug =
   | 'hanwha-solutions'
+  | 'rfhic'
   | 'hd-hyundai-heavy'
   | 'rci-financial'
   | 'moon-sun-power'
@@ -63,7 +65,7 @@ export interface CaseStudy {
   title: string;
   org: string;
   facts: [Fact, Fact, Fact, Fact];
-  kpis: [Kpi, Kpi, Kpi, Kpi];
+  kpis: Kpi[];
   blocks: Block[];
 }
 
@@ -81,8 +83,8 @@ export interface ResearchItem {
   cover: string;
   pdf?: string;
 }
-/** 분석 방식 한 단계: 영문 동사 · 한글 단계명 · 방법 설명 · 실제 사례 */
-export interface ApproachRow { no: string; en: string; title: string; desc: string; example: Rich; source: string }
+/** 분석 방식 한 단계: 영문 동사 · 한글 단계명 · 방법 설명 */
+export interface ApproachRow { no: string; en: string; title: string; desc: string }
 export interface AboutRow { title: string; sub?: string; meta?: string }
 export interface AboutGroup { heading: string; rows: AboutRow[] }
 /** Hero 하단 credential line */

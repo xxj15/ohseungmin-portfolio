@@ -39,37 +39,36 @@ export const featuredHanwha = {
   },
 };
 
-/** 두 번째 줄 2열 카드: SG Fenero(비공개) · RCI Financial */
+/** 두 번째 줄 2열 카드: SG Fenero IM · RCI Financial */
 export const featuredIm = {
   slug: 'confidential-im' as CaseSlug,
   category: 'M&A Advisory',
   org: 'SG Fenero',
-  title: '미용의료기기 산업분석 및 Investment Highlights',
+  title: 'Information Memorandum (Classys)',
   contribution: '산업 구조 분석, Peer 재무지표 비교, 투자 포인트 장표 작성',
-  result: 'Investment Highlights 1 · 4 · 5 작성',
-  /** 산업 구조: Energy-Based Device를 에너지원에 따라 4개 기술군으로 분류 */
-  segments: [
-    { key: 'Laser', note: '레이저' },
-    { key: 'RF', note: '고주파' },
-    { key: 'MNRF', note: '마이크로니들 고주파' },
-    { key: 'HIFU', note: '고강도 집속 초음파' },
-  ],
-  metrics: ['DIO', 'CCC', 'OCF'],
+  image: '/images/im-ebd.webp',
 };
 
 export const featuredRci = {
   slug: 'rci-financial' as CaseSlug,
   category: 'Credit Risk / Automotive Finance',
   org: 'RCI Financial',
-  title: '글로벌 리스크 규정 현지화 프로젝트',
-  contribution: '부서별 일정 관리, 운영본부 주간 회의 주관, Local Risk Committee 진행 현황 보고',
+  title: '월간 고객 신용위험 지표 산출·분석과 리스크 관리',
+  contribution: 'EAD · PD · LGD 등 월간 신용위험 지표 산출, 변동 원인 분석과 대응',
   result: 'Local Procedure 7건 기한 내 제정',
-  steps: ['마일스톤 수립', '진척 추적', '주간 회의 주관', 'Committee 보고'],
-  procedures: 7,
+  steps: ['지표 산출', '원인 분석', '대응'],
+  metrics: ['EAD', 'PD', 'LGD'],
 };
 
-/** 나머지 4개: 간결한 에디토리얼 리스트 */
+/** 추가 사례 5개: 최신 공동 리서치를 먼저 배치한다. */
 export const additionalWork: { slug: CaseSlug; category: string; org: string; subject: string; result: string }[] = [
+  {
+    slug: 'rfhic',
+    category: 'Equity Research · RF Semiconductor',
+    org: 'RFHIC',
+    subject: '통신사 설비투자와 신규 고객 공급 시점을 연결한 통신 매출 추정',
+    result: '공동 리서치 · 통신 매출 추정 중심 참여, 팀 리포트 HOLD',
+  },
   {
     slug: 'hd-hyundai-heavy',
     category: 'Industry Research · Shipbuilding',

@@ -2,12 +2,12 @@ import type { CaseStudy } from '../types';
 
 export const hdHyundaiHeavy: CaseStudy = {
   slug: 'hd-hyundai-heavy',
-  no: '04',
+  no: '05',
   name: 'HD현대중공업',
   card: {
     category: 'INDUSTRY RESEARCH · 조선',
     org: 'HD현대중공업',
-    role: '스터디 조직·팀장 · 단독 분석',
+    role: '산업분석 스터디 팀장',
     title: '고부가 선박 수주잔고 기반 실적 전망과 Valuation',
     summary: '고선가 LNG선 수주분의 매출 인식 시점과 Peer 대비 수익성 개선 속도 분석, Trading Comps · DCF 모델 직접 구축',
     outcome: 'Comps · DCF 밸류에이션 모델 구축',
@@ -16,16 +16,16 @@ export const hdHyundaiHeavy: CaseStudy = {
   title: '고부가 선박 수주잔고 기반 실적 전망과 Valuation',
   org: 'HD현대중공업 (329180 KS)',
   facts: [
-    { label: 'ROLE', value: '스터디 조직·팀장 · 단독 분석' },
-    { label: 'SCOPE', value: '산업분석 · 재무 모델링 · Valuation' },
-    { label: 'ORGANIZATION', value: '산업분석 스터디 (자체 조직)' },
-    { label: 'DELIVERABLE', value: '분석 장표 · Comps / DCF 모델' },
+    { label: 'ROLE', value: '산업분석 스터디 팀장' },
+    { label: 'SCOPE', value: '산업분석 · 기업분석 · 재무 모델링 · Valuation' },
+    { label: 'ORGANIZATION', value: '산업분석 스터디' },
+    { label: 'DELIVERABLE', value: '장표 · Trading Comps / DCF 모델' },
   ],
   kpis: [
     { value: '15.9', unit: '%', label: "'26 1H 영업이익률 ('21년 -9.6%)" },
     { value: '2.55', unit: '억 달러', label: "'26 LNG선 평균 수주선가 · 13척" },
     { value: '6', unit: '개사', label: 'Trading Comps Peer (국내 3 · 글로벌 3)' },
-    { value: '2', unit: '개', label: 'Valuation 방법론 (Comps · DCF)' },
+    { value: 'Trading Comps / DCF', label: 'Valuation 방법론' },
   ],
   blocks: [
     {
@@ -86,9 +86,9 @@ export const hdHyundaiHeavy: CaseStudy = {
           kind: 'cards',
           items: [
             { key: 'INDUSTRY', title: '세부 시장 구분', body: '상선 · 특수선 · 해양플랜트로 시장을 나누고 선종별 수주 경쟁력, 고부가 선박 비중, 선가 · 원가 구조 분석' },
-            { key: 'COMPS', title: 'Trading Comparables', body: '국내 3사 · 글로벌 3사, LTM / FTM 기준 EV/Sales · EV/EBITDA · EV/EBIT · P/E · P/B 5개 멀티플 비교' },
-            { key: 'DCF', title: '현금흐름 할인', body: '향후 실적과 잉여현금흐름을 추정해 현재가치로 환산, 내재가치 산출' },
             { key: 'LINK', title: '재무 변화의 원인 연결', body: '매출 성장 · 마진 개선을 산업 사이클, 수주 구조, 사업 포트폴리오 변화와 연결해 해석' },
+            { key: 'DCF', title: '현금흐름 할인', body: '향후 실적과 잉여현금흐름을 추정해 현재가치로 환산, 내재가치 산출' },
+            { key: 'COMPS', title: 'Trading Comparables', body: '국내 3사 · 글로벌 3사, LTM / FTM 기준 EV/EBITDA · EV/EBIT · P/E · P/B 4개 멀티플 비교' },
           ],
         },
         {

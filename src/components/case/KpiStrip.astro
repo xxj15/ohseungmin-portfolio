@@ -14,10 +14,10 @@ function countup(value: string) {
 ---
 
 <div class="strip" data-kpi-strip>
-  <div class="wrap grid">
+  <div class="wrap grid" style={`--kpi-columns: ${Math.max(1, Math.min(kpis.length, 4))}`}>
     {kpis.map((k) => (
       <div class="kpi" data-kpi>
-        <p class="n">
+        <p class:list={['n', { 'n--text': !countup(k.value) }]}>
           {(() => {
             const c = countup(k.value);
             return c ? (
@@ -38,23 +38,25 @@ function countup(value: string) {
 
 <style>
   .strip { background: var(--tint); }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 56px; padding-bottom: 56px; }
+  .grid { display: grid; grid-template-columns: repeat(var(--kpi-columns), minmax(0, 1fr)); padding-top: 56px; padding-bottom: 56px; }
   .kpi { padding: 0 24px; border-right: 1px solid var(--line-strong); }
   .kpi:first-child { padding-left: 0; }
   .kpi:last-child { border-right: 0; }
   .n { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--navy); }
+  .n--text { font-size: 30px; line-height: 1.3; }
   .n small { font-size: 20px; margin-left: 4px; }
   .l { margin-top: 12px; font-size: 14px; color: var(--ink-3); }
   .cu { position: relative; display: inline-block; font-variant-numeric: tabular-nums; }
   .layer { position: absolute; left: 0; top: 0; white-space: nowrap; }
   .cu:global(.is-counting) .final { visibility: hidden; }
   @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr 1fr; padding-top: 28px; padding-bottom: 28px; row-gap: 24px; }
+    .grid { grid-template-columns: repeat(min(var(--kpi-columns), 2), minmax(0, 1fr)); padding-top: 28px; padding-bottom: 28px; row-gap: 24px; }
     .kpi { padding: 0 12px; }
     .kpi:nth-child(odd) { padding-left: 0; }
     .kpi:nth-child(2) { border-right: 0; }
     .n { font-size: 28px; }
+    .n--text { font-size: 22px; }
     .n small { font-size: 14px; }
-    .l { font-size: 12px; margin-top: 6px; }
+    .l { font-size: 13px; line-height: 1.6; margin-top: 8px; }
   }
 </style>

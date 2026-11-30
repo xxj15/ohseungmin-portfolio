@@ -8,7 +8,8 @@ const cellClass = (tone: string | undefined, col: number) => {
 };
 ---
 
-<div class="scroll">
+<p class="scroll-hint">좌우로 움직여 전체 표를 확인할 수 있습니다.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="비교 표 전체 보기">
   <table>
     <thead>
       <tr>{figure.head.map((h) => <th scope="col">{h}</th>)}</tr>
@@ -25,13 +26,15 @@ const cellClass = (tone: string | undefined, col: number) => {
 
 <style>
   .scroll { margin-top: 24px; overflow-x: auto; }
+  .scroll-hint { display: none; margin-top: 16px; font-size: 13px; color: var(--ink-3); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 460px; }
   th { text-align: right; font-size: 11px; letter-spacing: 0.04em; color: var(--ink-3); font-weight: 500; padding: 0 0 10px; border-bottom: 1px solid var(--ink); }
   td { padding: 12px 0; border-bottom: 1px solid var(--line); text-align: right; }
   th:first-child, td:first-child { text-align: left; }
   th + th, td + td { padding-left: 16px; }
   td.up { color: var(--navy); font-weight: 700; }
-  td.down { color: #8a93a6; }
+  td.down { color: var(--ink-3); }
   tr.strike td { color: var(--ink-3); text-decoration: line-through; }
   tr.total td { font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--ink); }
+  @media (max-width: 530px) { .scroll-hint { display: block; } .scroll { margin-top: 12px; } }
 </style>

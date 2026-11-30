@@ -7,25 +7,25 @@ export const rciFinancial: CaseStudy = {
   card: {
     category: 'CREDIT RISK · 자동차금융',
     org: 'RCI Financial',
-    role: 'Credit Risk 인턴 · 프로젝트 일정 관리',
-    title: '프랑스 본사 리스크 규정 현지화 프로젝트 관리',
-    summary: '부서별 절차서 작성 마일스톤 수립, 운영본부 주간 회의 주관, Local Risk Committee에 진행 현황 보고',
+    role: 'Credit Risk 인턴 · 월간 신용위험 관리',
+    title: '월간 고객 신용위험 지표 산출·분석과 리스크 관리',
+    summary: 'EAD · PD · LGD 등 월간 신용위험 지표 산출과 원인 분석·대응, 규정 현지화와 내부통제 프로젝트 참여',
     outcome: 'Local Procedure 7건 기한 내 제정',
   },
   eyebrow: 'Credit Risk · 자동차금융 · 인턴십',
-  title: '글로벌 리스크 규정 현지화와 내부통제 프로젝트',
+  title: '월간 고객 신용위험 지표 산출·분석과 리스크 관리',
   org: 'RCI Financial · Credit Risk팀',
   facts: [
     { label: 'ROLE', value: 'Credit Risk 인턴' },
-    { label: 'SCOPE', value: '신용리스크 데이터 · 규정 현지화 · 내부통제' },
+    { label: 'SCOPE', value: '월간 신용위험 관리 · 규정 현지화 · 내부통제' },
     { label: 'TOOLS', value: 'SQL · Excel' },
-    { label: 'DELIVERABLE', value: '금감원 제출 자료 · Local Procedure · 체크리스트' },
+    { label: 'DELIVERABLE', value: '월간 신용위험 지표 · 금감원 제출 자료 · 절차서' },
   ],
   kpis: [
-    { value: '7', unit: '/ 7', label: 'Local Procedure 기한 내 제정' },
-    { value: '4', unit: '개', label: '참여 프로젝트' },
+    { value: '월간', label: '신용위험 지표 산출 · 분석 · 대응' },
+    { value: 'EAD · PD · LGD', label: '고객 신용위험 지표' },
+    { value: '7', unit: '/ 7', label: '참여 프로젝트 · Local Procedure 기한 내 제정' },
     { value: 'SQL', label: 'LTV · 계약기간 규정 위반 검증' },
-    { value: 'IFRS 9', label: 'Forbearance 관리체계 검토' },
   ],
   blocks: [
     {
@@ -37,14 +37,36 @@ export const rciFinancial: CaseStudy = {
           items: [
             '자동차금융은 차주 상환능력, 담보 차량 가치, 대출 조건에 따라 신용위험이 달라지는 사업',
             'Credit Risk팀은 포트폴리오 데이터로 리스크를 점검하고 <b>본사 규정 · 국내 규제 준수 여부</b>를 관리',
-            '프랑스 본사 감사와 글로벌 규정 현지화가 동시에 진행되던 시기',
+            '월간 고객 신용위험 지표를 산출하고 변동 원인을 분석하며 대응하는 정기 업무 수행',
+            '정기 업무와 함께 프랑스 본사 규정 현지화, 감사 대응과 내부통제 프로젝트 참여',
           ],
         },
       ],
     },
     {
+      label: 'MONTHLY RISK',
+      title: '월간 신용위험 관리',
+      parts: [
+        { kind: 'paragraph', text: '<b>EAD · PD · LGD 등 고객 신용위험 지표</b>를 월간으로 산출·분석하고, 변동 원인을 파악해 대응하는 업무 수행' },
+        {
+          kind: 'exhibit',
+          exhibit: {
+            no: 1, title: '월간 신용위험 관리 업무',
+            figure: {
+              type: 'flow',
+              steps: [
+                { key: 'MEASURE', title: '지표 산출', note: 'EAD · PD · LGD 등' },
+                { key: 'ANALYZE', title: '원인 분석', note: '월간 지표 변동 원인 파악' },
+                { key: 'RESPOND', title: '대응', note: '분석 결과에 따른 리스크 대응' },
+              ],
+            },
+          },
+        },
+      ],
+    },
+    {
       label: 'WORKSTREAMS',
-      title: '수행 업무',
+      title: '보고 업무와 참여 프로젝트',
       parts: [
         {
           kind: 'workstreams',
@@ -96,7 +118,7 @@ export const rciFinancial: CaseStudy = {
         {
           kind: 'exhibit',
           exhibit: {
-            no: 1,
+            no: 2,
             title: 'Global Procedure 현지화 진행',
             figure: {
               type: 'flow',
@@ -120,6 +142,7 @@ export const rciFinancial: CaseStudy = {
         {
           kind: 'list',
           items: [
+            '월간 신용위험 지표 산출과 변동 원인 분석 · 대응 업무 수행',
             '핵심 Local Procedure <b>7건 전부 기한 내 제정</b>',
             '규제 조건을 문서가 아닌 <b>실제 대출 데이터로 검증</b>하는 내부통제 수행',
             '복잡한 금융규제를 실무 절차와 체크리스트로 전환',

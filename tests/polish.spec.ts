@@ -15,7 +15,8 @@ test('연락처는 소개 섹션 안 "연락처" 묶음에 있고, 따로 된 Co
 test('문구 점검 반영', async ({ page }) => {
   await page.goto('/');
   await page.goto('/work/moon-sun-power/');
-  await expect(page.getByText('프롬프트 설계 자청')).toBeVisible();
+  await expect(page.getByText('프롬프트 설계', { exact: true })).toBeVisible();
+  await expect(page.getByText('프롬프트 설계 자청')).toHaveCount(0);
   await page.goto('/work/hd-hyundai-heavy/');
   await expect(page.locator('[data-kpi]').nth(1)).toContainText('억 달러');
 });
@@ -32,13 +33,13 @@ test('파비콘', async ({ page, request }) => {
 test('링크 미리보기: 제목과 설명', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', '오승민 · Strategy & Financial Research');
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /산업 구조를 분석하고 기업가치로 결론 내는 전략 분석가/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /산업 구조를 분석하고 가치평가로 결론 내는 전략 분석가/);
   await expect(page.locator('meta[property="og:description"]')).toHaveCount(1);
 });
 
 test('이전/다음 이름 표기 통일', async ({ page }) => {
   await page.goto('/work/confidential-im/');
-  await expect(page.locator('[data-pager-next] b')).toHaveText('RCI Financial · 글로벌 리스크 규정 현지화와 내부통제 프로젝트');
+  await expect(page.locator('[data-pager-next] b')).toHaveText('RCI Financial · 월간 고객 신용위험 지표 산출·분석과 리스크 관리');
   await page.goto('/work/swic-macro/');
   await expect(page.locator('[data-pager-next] b')).toHaveText('MoonSunPower · AI 맞춤형 문해력 학습 플랫폼 기획·운영');
 });

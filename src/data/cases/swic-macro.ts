@@ -2,7 +2,7 @@ import type { CaseStudy } from '../types';
 
 export const swicMacro: CaseStudy = {
   slug: 'swic-macro',
-  no: '06',
+  no: '07',
   name: 'SWIC Macro',
   card: {
     category: 'MACRO RESEARCH · 금리·외환',

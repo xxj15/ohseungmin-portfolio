@@ -7,6 +7,7 @@ import FlowFigure from './FlowFigure.astro';
 import PathsFigure from './PathsFigure.astro';
 import HBarsFigure from './HBarsFigure.astro';
 import ImageFigure from './ImageFigure.astro';
+import StackedBarsFigure from './StackedBarsFigure.astro';
 
 interface Props { exhibit: Exhibit }
 const { exhibit } = Astro.props;
@@ -16,6 +17,7 @@ const f = exhibit.figure;
 <figure class="exhibit" data-exhibit>
   <figcaption class="t"><span>Exhibit {exhibit.no}</span>{exhibit.title}</figcaption>
   {f.type === 'bars' && <BarsFigure figure={f} />}
+  {f.type === 'stacked-bars' && <StackedBarsFigure figure={f} />}
   {f.type === 'line' && <LineFigure figure={f} />}
   {f.type === 'table' && <TableFigure figure={f} />}
   {f.type === 'flow' && <FlowFigure steps={f.steps} highlightLast={f.highlightLast} arrows={f.arrows ?? true} />}

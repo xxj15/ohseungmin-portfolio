@@ -14,11 +14,12 @@ const x = (i: number) => PAD + (i * (W - 2 * PAD)) / (n - 1);
 const y = (v: number) => 14 + ((hi - v) * (H - 40)) / (hi - lo);
 const points = (values: number[]) => values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
 const NAVY = '#1b3a78';
-const MUTED = '#b7c0d1';
+const MUTED = '#7c8ba4';
 ---
 
 <div class="line" data-chart>
-  <div class="plot">
+  <p class="scroll-hint">좌우로 움직여 전체 그래프를 확인할 수 있습니다.</p>
+  <div class="plot" tabindex="0" role="region" aria-label="선 그래프 전체 보기">
   <svg viewBox={`0 0 ${W} ${H + 6}`} role="img" aria-label={figure.series.map((s) => `${s.name}: ${s.values.join(figure.unit + ', ')}${figure.unit}`).join(' / ')}>
     <line x1={PAD} x2={W - PAD} y1={y(0)} y2={y(0)} stroke="#cdd4df" stroke-dasharray="3 3" />
     {figure.series.filter((s) => s.muted).map((s) => (
@@ -36,7 +37,7 @@ const MUTED = '#b7c0d1';
         ))}
       </g>
     ))}
-    {figure.xLabels.map((label, i) => <text x={x(i)} y={H} font-size="12" fill="#7a8090" text-anchor="middle">{label}</text>)}
+    {figure.xLabels.map((label, i) => <text x={x(i)} y={H} font-size="12" fill="var(--ink-3)" text-anchor="middle">{label}</text>)}
   </svg>
   </div>
   <ul class="legend">
@@ -48,6 +49,7 @@ const MUTED = '#b7c0d1';
   .line { margin-top: 28px; }
   svg { width: 100%; height: auto; display: block; font-family: inherit; }
   .plot { overflow-x: auto; }
+  .scroll-hint { display: none; margin-bottom: 12px; font-size: 13px; color: var(--ink-3); }
   .line:global(.chart-pending) .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .line:global(.chart-pending) circle, .line:global(.chart-pending) [data-point-label], .line:global(.chart-pending) polyline:not(.draw) { opacity: 0; }
   .line:global(.is-drawing) .draw { stroke-dasharray: 1; transition: stroke-dashoffset 1100ms var(--ease); }
@@ -58,5 +60,6 @@ const MUTED = '#b7c0d1';
   }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
   .legend li::before { content: ''; display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--navy); vertical-align: middle; margin-right: 6px; }
-  .legend li.muted::before { border-top: 2.5px dashed #b7c0d1; }
+  .legend li.muted::before { border-top: 2.5px dashed #7c8ba4; }
+  @media (max-width: 630px) { .scroll-hint { display: block; } }
 </style>

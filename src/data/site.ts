@@ -7,42 +7,40 @@ import type { AboutGroup, ApproachRow, Contact, Credential, ResearchItem, Rich }
 export const site = {
   name: '오승민',
   eyebrow: 'Strategy & Financial Research',
-  heroLines: ['<b>산업 구조</b>를 분석하고', '<b>기업가치</b>로 결론 내는 전략 분석가'] as Rich[],
-  heroIntro: '산업분석 · 실적 추정 · Valuation · 거시경제 분석 · Credit Risk',
+  heroLines: ['<b>산업 구조</b>를 분석하고', '<b>가치평가</b>로 결론 내는 전략 분석가'] as Rich[],
+  heroIntro: '산업분석 · 기업분석 · 매출 추정 · Valuation · 거시경제 분석 · Credit Risk',
   credentials: [
     { label: 'Education', value: '서강대학교', sub: '유럽문화학과 · 경영학 복수전공' },
     { label: 'Research', value: 'Sogang Wise Investment Club 38기', sub: 'Equity Research · Multi-Asset Macro' },
     { label: 'Experience', value: 'RCI Financial', sub: 'Credit Risk 인턴' },
-    { label: 'Advisory', value: 'SG Fenero', sub: 'Information Memorandum 프로젝트' },
+    { label: 'Project', value: 'Information Memorandum', sub: 'Classys · SG Fenero' },
   ] as Credential[],
-  description: '산업 구조를 분석하고 기업가치로 결론 내는 전략 분석가 오승민의 포트폴리오. 산업분석, Valuation, 거시경제 리서치, 신용리스크 실무 케이스 7건.',
+  description: '산업 구조를 분석하고 가치평가로 결론 내는 전략 분석가 오승민의 포트폴리오. 산업분석, 기업분석, 매출 추정, Valuation, 거시경제 리서치, 신용리스크 실무 케이스 8건.',
   approach: [
     {
       no: '01', en: 'Define', title: '문제 정의',
       desc: '분석 질문 설정 · 전달 경로 분해',
-      example: '관세 불확실성을 <b>물가 상방 · 경기 하방</b> 두 압력으로 분해',
-      source: '한국은행 통화정책 경시대회',
     },
     {
       no: '02', en: 'Hypothesize', title: '가설 수립',
       desc: '투자 가설 · 핵심 변수 선정',
-      example: '미국 내 유일한 <b>잉곳-to-모듈 수직계열화</b>를 핵심 투자 가설로 설정',
-      source: '한화솔루션 Equity Research',
     },
     {
       no: '03', en: 'Analyze', title: '데이터 검증',
       desc: '공시 · 통계 · 대체 데이터로 수치 검증',
-      example: '비공시 TPO 단가를 ABS 담보풀로 역산(<b>월 약 $184</b>), PVC 판매량은 회귀식으로 추정',
-      source: '한화솔루션 Equity Research',
     },
     {
       no: '04', en: 'Recommend', title: '결론 도출',
       desc: 'Valuation · 투자의견 제시',
-      example: 'Peer 3사 EV/EBITDA 평균 10.3배 적용, <b>목표주가 43,300원 · BUY</b>',
-      source: '한화솔루션 Equity Research',
     },
   ] as ApproachRow[],
   research: [
+    {
+      category: 'Equity Research', date: '2026.11.26', pages: '35p', rating: 'HOLD',
+      title: 'RFHIC (218410)', alt: 'We GaN do it',
+      view: '팀 리포트 기준 목표주가 66,400원. 통신 고객 다변화와 방산 수주 확대를 분석하고, 계약 전 가정과 가격 부담을 반영',
+      cover: '/reports/covers/rfhic.jpg', pdf: '/reports/rfhic.pdf',
+    },
     {
       category: 'Equity Research', date: '2026.09', pages: '18p', rating: 'BUY',
       title: '한화솔루션 (009830)', alt: 'Cellf-made Orange',
@@ -70,8 +68,7 @@ export const site = {
     {
       heading: 'Professional Experience',
       rows: [
-        { title: 'RCI Financial · Credit Risk 인턴', sub: '신용리스크 데이터 · 글로벌 규정 현지화 · 내부통제' },
-        { title: 'SG Fenero · Information Memorandum', sub: '산업분석 · Investment Highlights 작성', meta: '2025' },
+        { title: 'RCI Financial · Credit Risk 인턴', sub: '월간 신용위험 지표 산출 · 원인 분석 · 대응, 규정 현지화 · 내부통제' },
       ],
     },
     {
@@ -79,6 +76,7 @@ export const site = {
       rows: [
         { title: 'Sogang Wise Investment Club 38기', sub: 'Multi-Asset Macro · Equity Research', meta: '2026' },
         { title: '산업분석 스터디 조직 · 팀장', sub: 'HD현대중공업 분석 · Valuation', meta: '2026 여름' },
+        { title: 'SG Fenero', sub: 'Classys Information Memorandum 작성', meta: '2025' },
         { title: '한국은행 통화정책 경시대회', sub: '무역 · 환율 경로 분석', meta: '2025' },
         { title: '서강 융합기술 경진대회 특별상 (AI/SW상 · 인기상)', sub: 'MoonSunPower', meta: '2024.12' },
       ],

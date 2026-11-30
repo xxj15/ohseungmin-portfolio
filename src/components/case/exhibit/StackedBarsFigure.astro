@@ -1,0 +1,60 @@
+---
+import type { Figure } from '../../../data/types';
+interface Props { figure: Extract<Figure, { type: 'stacked-bars' }> }
+const { figure: f } = Astro.props;
+const totals = f.bars.map((bar) => bar.values.reduce((sum, value) => sum + value, 0));
+const max = Math.max(1, ...totals);
+const fmt = (value: number) => value.toLocaleString('ko-KR');
+---
+
+<div class="composition" data-stacked-bars>
+  <p class="unit">단위: {f.unit} · 팀 리포트 추정</p>
+  <ul class="legend">
+    {f.series.map((name, i) => <li><span class={`swatch tone-${i}`} aria-hidden="true"></span>{name}</li>)}
+  </ul>
+  <div class="plot" style={`--columns: ${f.bars.length}`} aria-hidden="true">
+    {f.bars.map((bar, i) => (
+      <div class="column">
+        <div class="stack" style={`height: ${totals[i] / max * 200}px`}>
+          <span class="total">{fmt(totals[i])}</span>
+          {bar.values.map((value, j) => <span class={`part tone-${j}`} style={`height: ${value / totals[i] * 100}%`}>{value >= 200 && fmt(value)}</span>)}
+        </div>
+        <p class="year">{bar.label}</p>
+      </div>
+    ))}
+  </div>
+  <div class="table-scroll" tabindex="0" aria-label="고객 경로별 통신 매출 추정 표">
+    <table>
+      <caption>고객 경로별 통신 매출 추정 (단위: {f.unit})</caption>
+      <thead><tr><th scope="col">고객 경로</th>{f.bars.map((bar) => <th scope="col">{bar.label}</th>)}</tr></thead>
+      <tbody>
+        {f.series.map((name, i) => <tr><th scope="row">{name}</th>{f.bars.map((bar) => <td>{fmt(bar.values[i])}</td>)}</tr>)}
+        <tr class="sum"><th scope="row">통신 매출</th>{totals.map((total) => <td>{fmt(total)}</td>)}</tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .unit { margin-top: 16px; font-size: 12px; color: var(--ink-3); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; }
+  .legend li { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .swatch { width: 12px; height: 12px; }
+  .tone-0 { background: var(--navy); color: #fff; }
+  .tone-1 { background: #566c91; color: #fff; }
+  .tone-2 { background: #8badbc; color: var(--ink); }
+  .tone-3 { background: #d7e3ed; color: var(--ink); }
+  .plot { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 32px; margin-top: 36px; padding: 0 24px; }
+  .column { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .stack { position: relative; display: flex; flex-direction: column-reverse; width: 100%; max-width: 140px; }
+  .part { display: grid; place-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .total { position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; text-align: center; color: var(--navy); font-size: 16px; font-weight: 700; }
+  .year { width: 100%; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line-strong); text-align: center; font-size: 13px; }
+  .table-scroll { margin-top: 24px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child { text-align: left; }
+  thead, .sum { color: var(--navy); font-weight: 700; }
+  @media (max-width: 900px) { .plot { padding: 0; gap: 16px; } table { font-size: 13px; } th, td { padding: 8px; } }
+</style>

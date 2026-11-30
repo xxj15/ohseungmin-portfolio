@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 /*
@@ -22,16 +22,17 @@ test('이력서를 데이터에 넣으면 내비·소개에 링크가 나타난�
   const dir = mkdtempSync(join(tmpdir(), 'osm-filled-'));
   try {
     for (const f of ['src', 'public', 'astro.config.mjs', 'tsconfig.json', 'package.json']) cpSync(join(ROOT, f), join(dir, f), { recursive: true });
-    symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'));
+    symlinkSync(join(ROOT, 'node_modules'), join(dir, 'node_modules'), 'junction');
 
     edit(dir, 'src/data/site.ts', "contact: { email: 'dhtmdals4@naver.com',", "contact: { resumePdf: '/resume.pdf', email: 'dhtmdals4@naver.com',");
 
-    execFileSync('npx', ['astro', 'build'], { cwd: dir, stdio: 'ignore' });
+    execFileSync(process.execPath, [join(ROOT, 'node_modules/astro/bin/astro.mjs'), 'build'], { cwd: dir, stdio: 'ignore' });
     const html = (p: string) => readFileSync(join(dir, 'dist', p), 'utf8');
 
     const home = html('index.html');
     expect(home.match(/href="\/resume\.pdf"/g)?.length).toBe(2); // 내비 버튼 + 소개의 연락처 묶음
   } finally {
+    if (dirname(resolve(dir)) !== resolve(tmpdir()) || !basename(dir).startsWith('osm-filled-')) throw new Error('임시 디렉터리 경로 확인 실패');
     rmSync(dir, { recursive: true, force: true });
   }
 });
